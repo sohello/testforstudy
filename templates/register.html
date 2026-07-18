@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block head %}
+    <script src="{% static 'jquery/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'js/register.js' %}"></script>
+{% endblock %}
+{% block main %}
+    <div style="max-width: 330px" class="m-auto">
+        <h2 class="text-center">用户注册</h2>
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">用户名</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="请设置用户名">
+                {% if form.errors.username %}
+                    <div class="text-danger">{{ form.errors.username.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">邮箱</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="请输入邮箱">
+                {% if form.errors.email %}
+                    <div class="text-danger">{{ form.errors.email.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="请设置密码">
+                {% if form.errors.password %}
+                    <div class="text-danger">{{ form.errors.password.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="captcha" class="form-label">验证码</label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="captcha" name="captcha" placeholder="请输入验证码"
+                           aria-label="Recipient's username" aria-describedby="button-addon2">
+                    <button type="button" class="btn btn-outline-secondary" id="button-addon2">获取验证码</button>
+                </div>
+                {% if form.errors.captcha %}
+                    <div class="text-danger">{{ form.errors.captcha.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary w-100">注册</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

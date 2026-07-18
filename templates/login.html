@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block main %}
+    <div style="max-width: 330px" class="m-auto">
+        <h2 class="text-center">用户登录</h2>
+        <form action="" method="POST">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="text-danger mb-3">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+            <div class="mb-3">
+                <label for="email" class="form-label">邮箱</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="请输入邮箱">
+                {% if form.email.errors %}
+                    <div class="text-danger">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="请输入密码">
+                {% if form.password.errors %}
+                    <div class="text-danger">{{ form.password.errors.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="flexCheckDefault" name="remember" value="1">
+                <label class="form-check-label" for="flexCheckDefault">记住我</label>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary w-100">立即登录</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}
